@@ -42,7 +42,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="relative overflow-hidden rounded-[2rem] shadow-[0_40px_100px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/10">
-              <Photo name="hero" priority sizes="(min-width:1024px) 46vw, 100vw" className="aspect-[4/3.4] sm:aspect-[4/3] [&_.photo-badge]:top-3 [&_.photo-badge]:bottom-auto" />
+              <Photo name="hero" priority sizes="(min-width:1024px) 46vw, 100vw" className="aspect-[4/3.4] sm:aspect-[4/3] [&_.photo-badge]:top-3 [&_.photo-badge]:bottom-auto [&_.photo-badge]:left-3 [&_.photo-badge]:right-auto" />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/70 to-transparent" />
             </div>
             <div className="absolute -top-6 -right-3 hidden rotate-6 text-semnal/80 sm:block"><SignCurve className="h-20 w-20" /></div>
