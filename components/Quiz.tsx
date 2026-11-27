@@ -63,7 +63,6 @@ export function Quiz() {
                 return (
                   <button
                     key={a} type="button" onClick={() => choose(k)} aria-disabled={answered}
-                    aria-label={`${String.fromCharCode(65 + k)}. ${a}${correct ? " — răspuns corect" : wrong ? " — răspuns greșit" : ""}`}
                     className={`flex min-h-14 items-center gap-4 rounded-2xl border-2 px-4 py-3 text-left text-[16px] font-medium transition ${
                       correct ? "border-ok bg-ok/10 text-ink" : wrong ? "border-err bg-err/10 text-ink" : answered ? "border-ceata-2 text-muted" : "border-ceata-2 text-ink hover:-translate-y-0.5 hover:border-navy hover:shadow-md"
                     }`}
@@ -71,7 +70,7 @@ export function Quiz() {
                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-display font-bold ${correct ? "bg-ok text-white" : wrong ? "bg-err text-white" : "bg-ceata text-navy"}`}>
                       {String.fromCharCode(65 + k)}
                     </span>
-                    <span className="flex-1">{a}</span>
+                    <span className="flex-1">{a}{correct && <span className="sr-only"> — răspuns corect</span>}{wrong && <span className="sr-only"> — răspuns greșit</span>}</span>
                     {correct && <CheckCircle2 aria-hidden="true" className="h-6 w-6 text-ok" />}
                     {wrong && <XCircle aria-hidden="true" className="h-6 w-6 text-err" />}
                   </button>

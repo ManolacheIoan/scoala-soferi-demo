@@ -1,4 +1,5 @@
 import { stock, WIDTHS, type StockKey } from "@/content/images";
+import { preload } from "react-dom";
 import { BASE } from "@/lib";
 
 export const srcSet = (k: StockKey) => WIDTHS.map((w) => `${BASE}/images/${k}-${w}.webp ${w}w`).join(", ");
@@ -9,6 +10,8 @@ export function Photo({ name, sizes, className = "", imgClassName = "", priority
   name: StockKey; sizes: string; className?: string; imgClassName?: string; priority?: boolean; badge?: boolean;
 }) {
   const s = stock[name];
+  // Poza LCP: preîncărcare din <head>, înainte de CSS/JS.
+  if (priority) preload(src(name), { as: "image", imageSrcSet: srcSet(name), imageSizes: sizes, fetchPriority: "high" });
   return (
     <div className={`relative overflow-hidden bg-navy ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

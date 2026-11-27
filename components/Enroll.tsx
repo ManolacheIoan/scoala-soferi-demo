@@ -83,10 +83,11 @@ export function Enroll() {
         {steps.map((s, k) => (
           <li key={s} aria-current={k === step ? "step" : undefined} className="min-w-0">
             <div className={`h-1.5 rounded-full transition-colors ${k < step || step === 4 ? "bg-navy" : k === step ? "bg-semnal" : "bg-ceata-2"}`} />
-            <p className={`mt-2 truncate text-xs font-semibold sm:text-sm ${k === step ? "text-navy" : "text-muted"}`}>{k + 1}. {s}</p>
+            <p className={`mt-2 hidden truncate text-sm font-semibold sm:block ${k === step ? "text-navy" : "text-muted"}`}>{k + 1}. {s}</p>
           </li>
         ))}
       </ol>
+      <p className="mt-3 text-sm font-semibold text-navy sm:hidden">{step < 4 ? `Pasul ${step + 1} din 4 · ${steps[step]}` : "Rezumat"}</p>
 
       <form ref={form} onSubmit={onSubmit} noValidate className="mt-8">
         <AnimatePresence mode="wait">

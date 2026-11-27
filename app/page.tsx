@@ -23,10 +23,10 @@ export default function Home() {
     <>
       {/* 1. HERO */}
       <section id="top" className="dark asphalt relative overflow-hidden text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pt-14 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
           <div className="relative z-10">
             <p className="eyebrow text-semnal">{hero.eticheta}</p>
-            <h1 className="mt-5 font-display text-[3rem] leading-[.98] font-extrabold tracking-tight text-balance sm:text-7xl xl:text-[5.4rem]">
+            <h1 className="mt-5 font-display text-[3.45rem] leading-[.95] font-extrabold tracking-tight text-balance sm:text-7xl xl:text-[5.4rem]">
               Permisul tău, <span className="relative inline-block text-semnal">fără stres<svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full"><path d="M2 10 Q150 0 298 8" fill="none" stroke="#FFC93C" strokeWidth="4" strokeLinecap="round" strokeDasharray="22 12" /></svg></span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{hero.subtitlu}</p>
@@ -80,11 +80,11 @@ export default function Home() {
                     </div>
                     <h3 className="mt-4 font-display text-xl font-bold">{c.titlu}{star && <span className="ml-2 rounded-full bg-semnal px-2 py-0.5 align-middle text-xs font-bold text-navy">cel mai căutat</span>}</h3>
                     <p className={`mt-2 text-[15px] leading-relaxed ${star ? "max-w-md text-white/80" : "text-muted"}`}>{c.ce}{star && " Cea mai cerută categorie: curs teoretic, ore de condus în trafic real și pregătire pentru traseele de examen."}</p>
-                    <dl className={`mt-5 space-y-2 border-t pt-4 text-[14px] ${star ? "border-white/15" : "border-ceata-2"}`}>
-                      <div className="flex gap-2"><Cake aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><dt className="sr-only">Vârsta minimă</dt><dd><span className="font-semibold">De la {c.varsta}</span></dd></div>
-                      <div className="flex gap-2"><Clock aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><dt className="sr-only">Durata cursului</dt><dd><T>{c.durata}</T></dd></div>
-                      <div className="flex gap-2"><Wallet aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><dt className="sr-only">Preț</dt><dd className="font-semibold"><T>{c.pret}</T></dd></div>
-                    </dl>
+                    <ul className={`mt-5 space-y-2 border-t pt-4 text-[14px] ${star ? "border-white/15" : "border-ceata-2"}`}>
+                      <li className="flex gap-2"><Cake aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><span><span className="sr-only">Vârsta minimă: </span><span className="font-semibold">De la {c.varsta}</span></span></li>
+                      <li className="flex gap-2"><Clock aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><span><span className="sr-only">Durata cursului: </span><T>{c.durata}</T></span></li>
+                      <li className="flex gap-2"><Wallet aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><span className="font-semibold"><span className="sr-only">Preț: </span><T>{c.pret}</T></span></li>
+                    </ul>
                     <div className={`mt-auto pt-5 ${star ? "[&_a]:text-semnal" : ""}`}><PickCategory id={c.id} label={`Înscrie-te la ${c.id}`} /></div>
                   </article>
                 </Reveal>
@@ -292,7 +292,7 @@ export default function Home() {
           <div className="flex flex-col items-center gap-8 rounded-[2rem] border border-ceata-2 bg-ceata/60 p-8 text-center sm:flex-row sm:p-10 sm:text-left">
             <div className="shrink-0">
               <p className="font-display text-6xl font-extrabold text-navy [&_.tbd]:text-[13px] [&_.tbd]:align-middle"><T>{site.google.nota}</T></p>
-              <div className="mt-2 flex justify-center gap-1 text-navy sm:justify-start" aria-label="Notă exemplu, nu reală">
+              <div className="mt-2 flex justify-center gap-1 text-navy sm:justify-start" role="img" aria-label="Cinci stele (notă exemplu, nu reală)">
                 {[0, 1, 2, 3, 4].map((s) => <Star key={s} aria-hidden="true" className="h-5 w-5 fill-semnal" strokeWidth={1.5} />)}
               </div>
             </div>
@@ -317,7 +317,7 @@ export default function Home() {
               <li className="rounded-2xl border border-ceata-2 p-5"><Phone aria-hidden="true" className="h-6 w-6 text-navy" /><h3 className="mt-3 font-display font-bold text-navy">Telefon</h3><p className="mt-1 text-[15px]"><a href={site.telefon.href} className="font-semibold text-navy underline-offset-4 hover:underline">{site.telefon.afisat}</a> <span className="tbd text-muted">placeholder</span></p></li>
               <li className="rounded-2xl border border-ceata-2 p-5"><Mail aria-hidden="true" className="h-6 w-6 text-navy" /><h3 className="mt-3 font-display font-bold text-navy">Email</h3><p className="mt-1 text-[15px]"><a href={`mailto:${site.email}`} className="font-semibold text-navy underline-offset-4 hover:underline">{site.email}</a></p></li>
               <li className="rounded-2xl border border-ceata-2 p-5"><Clock aria-hidden="true" className="h-6 w-6 text-navy" /><h3 className="mt-3 font-display font-bold text-navy">Program</h3>
-                <dl className="mt-1 space-y-1 text-[15px] text-muted">{site.program.map((p) => <div key={p.zile}><dt className="inline font-semibold text-ink">{p.zile}: </dt><dd className="inline">{p.ore}</dd><p className="text-[13px]"><T>{p.nota}</T></p></div>)}</dl>
+                <ul className="mt-1 space-y-1 text-[15px] text-muted">{site.program.map((p) => <li key={p.zile}><span className="font-semibold text-ink">{p.zile}: </span>{p.ore}<span className="block text-[13px]"><T>{p.nota}</T></span></li>)}</ul>
               </li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">

@@ -32,7 +32,7 @@ export function Header() {
     <header className={`sticky top-0 z-40 border-b transition-colors duration-300 ${small ? "border-ceata-2 bg-white/95 shadow-[0_10px_30px_-20px_rgba(20,33,61,.45)] backdrop-blur" : "border-transparent bg-white"}`}>
       <a href="#continut" className="skip">Sari la conținut</a>
       <div className={`bar mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[height] duration-300 sm:px-8 ${small ? "h-16" : "h-20"}`}>
-        <a href={home ? "#top" : `${BASE}/`} aria-label="Volan Academy — prima pagină"><Logo /></a>
+        <a href={home ? "#top" : `${BASE}/`} title="Prima pagină"><Logo /></a>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (

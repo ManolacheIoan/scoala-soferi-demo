@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { MotionRoot } from "@/components/Motion";
 import { plain } from "@/components/T";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap", preload: false });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap", adjustFontFallback: true });
 const outfit = Outfit({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800"], variable: "--font-outfit", display: "swap" });
 
 const title = "Școală de șoferi Tecuci — permis auto și moto | Volan Academy (demo)";

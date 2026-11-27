@@ -28,7 +28,8 @@ for (const [name, opts] of sizes) {
   for (const id of ["categorii", "preturi", "pasi", "teste", "intrebari", "contact"]) {
     if (mobile) { await p.click('summary[aria-controls="meniu-mobil"]'); await p.click(`#meniu-mobil a[href$="#${id}"]`); }
     else await p.click(`nav[aria-label="Principal"] a[href$="#${id}"]`);
-    await p.waitForTimeout(1900);
+    // așteaptă finalul derulării line (poziție stabilă), max ~4 s
+    for (let t = 0, last = -1; t < 20; t++) { await p.waitForTimeout(200); const y = await p.evaluate(() => scrollY); if (y === last) break; last = y; }
     const r = await p.evaluate((i) => ({ top: Math.round(document.getElementById(i).getBoundingClientRect().top), hb: Math.round(document.querySelector("header").getBoundingClientRect().bottom) }), id);
     const closed = mobile ? !(await p.locator("#meniu-mobil").isVisible()) : true;
     check(r.top >= r.hb - 30 && r.top < r.hb + 80 && closed, `#${id}: sub header (${r.top} vs ${r.hb})${mobile ? ", meniu închis" : ""}`);
@@ -47,7 +48,7 @@ for (const [name, opts] of sizes) {
   const quiz = p.locator("#teste");
   let correct = 0;
   for (let k = 0; k < 10; k++) {
-    const opt = quiz.locator("fieldset button[aria-label^='A.']");
+    const opt = quiz.locator("fieldset button >> nth=0");
     await opt.click(); await p.waitForTimeout(120);
     const fb = await quiz.locator("[aria-live] strong").innerText();
     if (/Corect/.test(fb)) correct++;

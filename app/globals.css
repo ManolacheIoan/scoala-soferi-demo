@@ -27,6 +27,7 @@ body { background: #fff; color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 6px; }
 .dark :focus-visible { outline-color: var(--color-semnal); }
 
+@layer components {
 .skip { position: fixed; left: 1rem; top: 1rem; transform: translateY(-300%); z-index: 100; background: var(--color-semnal); color: var(--color-navy); padding: .6rem 1rem; border-radius: .5rem; font-weight: 700; }
 .skip:focus { transform: none; }
 
@@ -56,6 +57,8 @@ body { background: #fff; color: var(--color-ink); }
 .field:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 4px rgb(255 201 60 / .55); }
 .field[aria-invalid="true"] { border-color: var(--color-err); }
 .field-err { margin-top: .35rem; font-size: .875rem; color: var(--color-err); font-weight: 500; }
+
+}
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
