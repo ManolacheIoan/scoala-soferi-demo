@@ -27,8 +27,8 @@ body { background: #fff; color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 6px; }
 .dark :focus-visible { outline-color: var(--color-semnal); }
 
-.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--color-semnal); color: var(--color-navy); padding: .6rem 1rem; border-radius: .5rem; font-weight: 700; }
-.skip:focus { top: 1rem; }
+.skip { position: fixed; left: 1rem; top: 1rem; transform: translateY(-300%); z-index: 100; background: var(--color-semnal); color: var(--color-navy); padding: .6rem 1rem; border-radius: .5rem; font-weight: 700; }
+.skip:focus { transform: none; }
 
 /* Eticheta pentru date demonstrative: „[exemplu]”, „[de completat]”. */
 .tbd { display: inline-block; margin-inline: .15em; padding: 0 .45em; border: 1px dashed currentColor; border-radius: .35em; font-size: .78em; font-weight: 600; line-height: 1.5; letter-spacing: .01em; vertical-align: .08em; white-space: nowrap; opacity: .9; }

@@ -18,7 +18,7 @@ const vehicleIcon = { moped: Scooter, moto: Motorbike, car: Car, trailer: Carava
 const whyIcon = { patience: HeartHandshake, calendar: Calendar, car: Car, docs: FileCheck2 } as const;
 
 export default function Home() {
-  const cats = categorii.filter((c) => c.disponibila);
+  const cats = categorii.filter((c) => c.disponibila).sort((a, b) => (a.id === "B" ? -1 : b.id === "B" ? 1 : 0));
   return (
     <>
       {/* 1. HERO */}
@@ -42,7 +42,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="relative overflow-hidden rounded-[2rem] shadow-[0_40px_100px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/10">
-              <Photo name="hero" priority sizes="(min-width:1024px) 46vw, 100vw" className="aspect-[4/3.4] sm:aspect-[4/3]" />
+              <Photo name="hero" priority sizes="(min-width:1024px) 46vw, 100vw" className="aspect-[4/3.4] sm:aspect-[4/3] [&_.photo-badge]:top-3 [&_.photo-badge]:bottom-auto" />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/70 to-transparent" />
             </div>
             <div className="absolute -top-6 -right-3 hidden rotate-6 text-semnal/80 sm:block"><SignCurve className="h-20 w-20" /></div>
@@ -71,7 +71,7 @@ export default function Home() {
               const I = vehicleIcon[c.icon];
               const star = c.id === "B";
               return (
-                <Reveal as="li" key={c.id} delay={(i % 4) * 0.06} className="h-full">
+                <Reveal as="li" key={c.id} delay={(i % 4) * 0.06} className={`h-full ${star ? "sm:col-span-2" : ""}`}>
                   <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(20,33,61,.5)] ${star ? "border-navy bg-navy text-white" : "border-ceata-2 bg-ceata/60 hover:border-navy/40 hover:bg-white"}`}>
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 origin-left scale-x-0 bg-[repeating-linear-gradient(90deg,#FFC93C_0_18px,transparent_18px_28px)] transition-transform duration-500 group-hover:scale-x-100 ${star ? "scale-x-100" : ""}`} />
                     <div className="flex items-start justify-between">
@@ -79,7 +79,7 @@ export default function Home() {
                       <span className={`grid h-12 w-12 place-items-center rounded-2xl transition group-hover:rotate-[-6deg] ${star ? "bg-white/10 text-semnal" : "bg-white text-navy shadow-sm"}`}><I aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} /></span>
                     </div>
                     <h3 className="mt-4 font-display text-xl font-bold">{c.titlu}{star && <span className="ml-2 rounded-full bg-semnal px-2 py-0.5 align-middle text-xs font-bold text-navy">cel mai căutat</span>}</h3>
-                    <p className={`mt-2 text-[15px] leading-relaxed ${star ? "text-white/80" : "text-muted"}`}>{c.ce}</p>
+                    <p className={`mt-2 text-[15px] leading-relaxed ${star ? "max-w-md text-white/80" : "text-muted"}`}>{c.ce}{star && " Cea mai cerută categorie: curs teoretic, ore de condus în trafic real și pregătire pentru traseele de examen."}</p>
                     <dl className={`mt-5 space-y-2 border-t pt-4 text-[14px] ${star ? "border-white/15" : "border-ceata-2"}`}>
                       <div className="flex gap-2"><Cake aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><dt className="sr-only">Vârsta minimă</dt><dd><span className="font-semibold">De la {c.varsta}</span></dd></div>
                       <div className="flex gap-2"><Clock aria-hidden="true" className={`h-4 w-4 shrink-0 ${star ? "text-semnal" : "text-navy"}`} /><dt className="sr-only">Durata cursului</dt><dd><T>{c.durata}</T></dd></div>
@@ -108,7 +108,7 @@ export default function Home() {
                   {p.recomandat && <span className="absolute -top-3.5 left-7 rounded-full bg-semnal px-3 py-1 font-display text-sm font-bold text-navy">Recomandat</span>}
                   <h3 className={`font-display text-2xl font-extrabold ${p.recomandat ? "text-white" : "text-navy"}`}>{p.nume}</h3>
                   <p className={`mt-2 text-[15px] ${p.recomandat ? "text-white/80" : "text-muted"}`}>{p.pentru}</p>
-                  <p className={`mt-6 font-display text-4xl font-extrabold tracking-tight ${p.recomandat ? "text-semnal" : "text-navy"}`}><T>{p.pret}</T></p>
+                  <p className={`mt-6 font-display text-4xl font-extrabold tracking-tight [&_.tbd]:text-[13px] [&_.tbd]:align-middle ${p.recomandat ? "text-semnal" : "text-navy"}`}><T>{p.pret}</T></p>
                   <p className={`text-sm ${p.recomandat ? "text-white/70" : "text-muted"}`}>categoria B, curs complet</p>
                   <ul className="mt-6 space-y-3 text-[15px]">
                     {p.include.map((x) => (
@@ -291,7 +291,7 @@ export default function Home() {
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="flex flex-col items-center gap-8 rounded-[2rem] border border-ceata-2 bg-ceata/60 p-8 text-center sm:flex-row sm:p-10 sm:text-left">
             <div className="shrink-0">
-              <p className="font-display text-6xl font-extrabold text-navy"><T>{site.google.nota}</T></p>
+              <p className="font-display text-6xl font-extrabold text-navy [&_.tbd]:text-[13px] [&_.tbd]:align-middle"><T>{site.google.nota}</T></p>
               <div className="mt-2 flex justify-center gap-1 text-navy sm:justify-start" aria-label="Notă exemplu, nu reală">
                 {[0, 1, 2, 3, 4].map((s) => <Star key={s} aria-hidden="true" className="h-5 w-5 fill-semnal" strokeWidth={1.5} />)}
               </div>
